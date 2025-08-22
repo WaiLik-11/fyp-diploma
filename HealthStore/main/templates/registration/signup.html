@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Sign Up {% endblock %}
+{% block content %}
+<main class="container my-4">
+	<h3 class="my-4 border-bottom pb-1">Register here </h3>
+    <p>Already a member? <a href="{% url 'login' %}">Sign In Here</a></p>
+	<table class="table table-bordered">
+        <form method="POST">
+            {% csrf_token %}
+            {{form.as_table}}
+            <tr>
+                <td colspan="2">
+                    <input type="submit" value="Register" class="btn btn-info"/>
+                </td>
+            </tr>
+        </form>
+    </table>
+</main>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} About Us {% endblock %}
+{% block meta_desc %} Healthy Food Store {% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs Section -->
+<section class="breadcrumbs-section">
+    <div class="container p1 p-sm-3">
+      <div class="row">
+        <div class="col-12">
+          <h2>About Us</h2>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active">About Our Store</li>
+            <li class="breadcrumb-item active">About Us</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+</section>
+<!-- Breadcrumbs section ENd -->
+
+<section class="about-store-section">
+    <div class="container p1 p-sm-3">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h2>About WowHealth Store</h2>
+            <hr/>
+          </div>
+
+          <div class="col-md-3">
+            <img class="img-fluid" src="{% static 'website/images/about-1.jpg' %}" alt="">
+
+          </div>
+
+          <div class="col-md-9">
+            <p>
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita doloribus quam ipsum eaque ipsam, beatae non provident qui, quod iure aliquam! Vero possimus praesentium fuga quae enim ad doloribus alias?
+            </p>
+
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo exercitationem eum quod debitis porro accusantium sunt architecto quo. Quaerat corrupti amet pariatur perferendis, nobis molestias. Hic vitae similique blanditiis eius.
+            </p>
+
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus sit quibusdam deleniti quod. Illum debitis reiciendis odio. Iste nihil, odit dolorem aperiam rem cupiditate hic in dolorum quam quasi quidem.
+            </p>
+          </div>
+        </div>
+      </div>
+</section>
+<br/><br/><br/><br/>
+<!-- START : Home page second section - Our Qualities -->
+<section class="pt-3 pb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center">
+          <h3>
+            Lots of IT Companies in town. Why you should choose us?
+          </h3>
+          <hr>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/customized.png' %}" alt="">
+          <h5>
+            Customized Requirements
+          </h5>
+          <p>
+            Every idea is unique and that's why we craft it as per your requirements
+          </p>
+        </div>
+        <div class="col-md-4 text-center">
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/cloud.png' %}" alt="">
+          <h5>
+            99% Server Uptime
+          </h5>
+          <p>
+            We make sure that your product stays up 24x7 with us.
+          </p>
+        </div>
+        <div class="col-md-4 text-center"> 
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/support.png' %}" alt="">
+          <h5>
+            Quick Support
+          </h5>
+          <p>
+            We understand the sense of urgency whenever our clients need our help.
+          </p>
+        </div>
+      </div>
+      <br/><br/><br/><br/><br/>
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/highquality.png' %}" alt="">
+          <h5>
+            Quality Assurance
+          </h5>
+          <p>
+            Quality is the central edifice of our service and we make no compromises on it.
+          </p>
+        </div>
+        <div class="col-md-4 text-center">
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/delivery.png' %}" alt="">
+          <h5>
+            On Time Delivery
+          </h5>
+          <p>
+            When you take a project to task, you can be rest assured that it will be delivered in time.
+          </p>
+        </div>
+        <div class="col-md-4 text-center">
+          <img class="img-fluid" width="100" height="100" src="{% static 'website/images/highvalue.png' %}" alt="">
+          <h5>
+            Value Of Money
+          </h5>
+          <p>
+            Get the best service for the money you pay us. We assure to give you the value for money.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END : Home page second section - Our Qualities -->
+
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Login {% endblock %}
+{% block content %}
+<main class="container my-4">
+	<h3 class="my-4 border-bottom pb-1">Login</h3>
+    <p>Not a member yet? <a href="{% url 'signup' %}">Sign Up</a> for an account now !</p>
+	<table class="table table-bordered">
+        <form method="POST">
+            {% csrf_token %}
+            {{form.as_table}}
+            <tr>
+                <td colspan="2">
+                    <input type="submit" value="Login" class="btn btn-info"/>
+                </td>
+            </tr>
+        </form>
+    </table>
+    <p><a href="{% url 'password_reset' %}" >Forget Password?</a></p>
+</main>
+{% endblock %}

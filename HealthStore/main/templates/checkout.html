@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Order Summary {% endblock %}
+{% block content %}
+<main class="container my-4" id="cartList">
+	<!-- Featured Products -->
+	<div class="row">
+		<div class="col-md-9">
+			<h3 class="my-4 border-bottom pb-1">Order Summary</h3>
+			<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th>Product</th>
+				<th>Item Quantity</th>
+				<th>Unit Price</th>
+				<th>Total</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for product_id,item in cart_data.items %}
+			<tr>
+				<td>
+					<img src="/media/{{item.image}}" width="50" />
+					<p><a href="/product/{{item.title|slugify}}/{{product_id}}">{{item.title}}</a></p>
+				</td>
+				<td>
+					{{item.qty}}
+				</td>
+				<td>RM {{item.price}}</td>
+				<td>RM {% widthratio item.price 1 item.qty %}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+		<tfoot>
+			<tr>
+				<td colspan="2"></td>
+				<th>Total</th>
+				<th>RM {{total_amt}}</th>
+			</tr>
+			{% if totalitems %}
+			<tr>
+				<td colspan="4" align="right">
+					{{form.render}}
+					<br/>
+					<form method="POST" action="{% url 'checkout_session' %}">
+						{% csrf_token %}
+						<input type="submit" value="Continue with Card Payment" class="btn btn-secondary" />
+					</form>
+				</td>
+			</tr>
+			{% endif %}
+		</tfoot>
+	</table>
+		</div>
+		<div class="col-md-3">
+			<h3 class="my-4 border-bottom pb-1">Selected Address</h3>
+			<div class="card shadow">
+				<div class="card-body">
+					<p>{{address.address}}</p>
+				</div>
+			</div>
+			<br/>
+			<a href="{% url 'my-addressbook' %}" class="btn btn-sm btn-info shadow">Change address</a>
+		</div>
+		</div>
+	</div>
+</main>
+{% endblock %}

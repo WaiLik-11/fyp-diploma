@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>{% block title %} WowHealth Store {% endblock %}</title>
+	<!-- Font Awesome -->
+	<link rel="stylesheet" type="text/css" href="{% static 'home/fontawesome-free/css/all.min.css' %}" />
+	<!-- Bootstrap 4 CSS -->
+	<link rel="stylesheet" type="text/css" href="{% static 'home/bs4/bootstrap.min.css' %}" />
+	<!-- Main Jquery -->
+	<script type="text/javascript" src="{% static 'home/jquery.min.js' %}"></script>
+	<!-- Bootstrap 4 JS -->
+	<script type="text/javascript" src="{% static 'home/bs4/bootstrap.min.js' %}"></script>
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'home/media/images/fevicon/fevicon.png' %}" type="image/gif" />
+	<!-- CustomJs -->
+	<link rel="stylesheet" type="text/css" href="{% static 'home/custom.css' %}" />
+	<script type="text/javascript" src="{% static 'home/custom.js' %}"></script>
+    <!-- CSS for logo -->
+    <style>
+        .img-responsive{
+            width: 43%;
+        }
+    </style>
+    <!-- CSS for logo ends -->
+</head>
+
+<!-- Navbar Starts Here -->
+<body>
+	<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+		<div class="container">
+		    <a class="navbar-brand" href="/">
+                <span>
+                    <img src="{% static 'home/media/images/fevicon/fevicon.png' %}" class="img-responsive float-left" alt="">
+                </span>
+             </a>
+		  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+		    <span class="navbar-toggler-icon"></span>
+		  </button>
+		  <div class="collapse navbar-collapse" id="navbarNav">
+		  	<form class="form-inline my-2 my-lg-0" action="/search">
+		      <div class="input-group">
+            <input name="q" type="text" class="form-control" placeholder="Search..." />
+            <div class="input-group-append">
+              <button class="btn btn-dark" type="submit" id="button-addon2">Search</button>
+            </div>
+				  </div>
+		    </form>
+		    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+		        <a class="nav-link text-white" href="/">Home</a>
+		      </li>
+          <li class="nav-item">
+		        <a class="nav-link text-white" href="{% url 'category-list' %}">Categories</a>
+		      </li>
+          <li class="nav-item">
+		        <a class="nav-link text-white" href="{% url 'brand-list' %}">Brands</a>
+		      </li>
+		      <li class="nav-item">
+		        <a class="nav-link text-white" href="{% url 'cart' %}" ><i class="fa fa-shopping-cart"></i> Cart (<span class="cart-list">{{request.session.cartdata|length}}</span>)</a>
+		      </li>
+          {% if user.is_authenticated %}
+		      <li class="nav-item dropdown">
+		        <a class="nav-link text-white dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+		          <i class="fa fa-user-circle"></i> {{request.user.username}}
+		        </a>
+		        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+		        	<a class="dropdown-item" href="{% url 'my_dashboard' %}">Dashboard</a>
+	        		<a class="dropdown-item" href="{% url 'my_orders' %}">My Purchase</a>
+              <div class="dropdown-divider"></div>
+		          <a class="dropdown-item text-danger" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+              {% else %}
+              <li class="nav-item">
+                <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" >|</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" href="{% url 'signup' %}">Sign Up</a>
+              </li>
+              {% endif %}
+		        </div>
+		      </li>
+		    </ul>
+		  </div>
+		</div>
+    </nav>
+
+    {% if messages %} 
+    {% for message in messages %}
+    <div style="margin-top: 2rem;" class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{message}}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true" > &times; </span>
+      </button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    
+    {% block content %}
+    
+    {% endblock %}
+
+    <!-- Footer starts here -->
+      <footer class="pt-4 my-md-5 pt-md-5 border-top container">
+        <div class="row">
+            <div class="col-12 col-md">
+            <a href="/">WowHealth Store</a>
+            <small class="d-block mb-3 text-muted">&copy; 2021</small>
+            </div>
+            <div class="col-6 col-md">
+            <h5>About Our Store </h5>
+            <ul class="list-unstyled text-small">
+                <li><a class="text-muted" href="{% url 'about' %}">About Us</a></li>
+                <li><a class="text-muted" href="#">Random feature</a></li>
+                <li><a class="text-muted" href="#">Team feature</a></li>
+                <li><a class="text-muted" href="#">Stuff for developers</a></li>
+                <li><a class="text-muted" href="#">Another one</a></li>
+                <li><a class="text-muted" href="#">Last time</a></li>
+            </ul>
+            </div>
+            <div class="col-6 col-md">
+            <h5>Resources</h5>
+            <ul class="list-unstyled text-small">
+                <li><a class="text-muted" href="#">Resource</a></li>
+                <li><a class="text-muted" href="#">Resource name</a></li>
+                <li><a class="text-muted" href="#">Another resource</a></li>
+                <li><a class="text-muted" href="#">Final resource</a></li>
+            </ul>
+            </div>
+            <div class="col-6 col-md">
+            <h5>Customer Service</h5>
+            <ul class="list-unstyled text-small">
+                <li><a class="text-muted" href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a class="text-muted" href="#">Locations</a></li>
+                <li><a class="text-muted" href="#">Privacy</a></li>
+                <li><a class="text-muted" href="#">Terms</a></li>
+            </ul>
+            </div>
+        </div>
+        <h5>Payment Methods</h5>
+        <div class="row">
+          <div class="payment-options footer-module" style="text-align: center; font-size: 30px;">
+            <img src="https://img.icons8.com/ios-filled/50/000000/stripe.png"/>
+            <img src="https://img.icons8.com/color/48/000000/paypal.png"/>
+            <img src="https://img.icons8.com/color/48/000000/mastercard-logo.png"/>
+            <img src="https://img.icons8.com/color-glass/50/000000/visa.png"/>
+         </div>
+        </div>
+      </footer>
+    <!-- Footer endds here -->
+
+    <!-- Copyright Footer Section Starts -->
+    <section class="footer_section">
+      <div class="container text-center">
+        <p>
+          &copy; <span id="displayYear"></span> All Rights Reserved. Designed By
+          <a href="https://wailik-unimap.blogspot.com/" target= "_blank" rel="noopener noreferrer">Wai Lik</a>
+        </p>
+      </div>
+    </section>
+    <!-- copyright Footer Section Ends -->
+    <!-- <script>(function(w, d) { w.CollectId = "6151f866e3ebf6511abdf08e"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async=true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);</script> -->
+    <!-- Start of Async Drift Code -->
+<script>
+  "use strict";
+  
+  !function() {
+    var t = window.driftt = window.drift = window.driftt || [];
+    if (!t.init) {
+      if (t.invoked) return void (window.console && console.error && console.error("Drift snippet included twice."));
+      t.invoked = !0, t.methods = [ "identify", "config", "track", "reset", "debug", "show", "ping", "page", "hide", "off", "on" ], 
+      t.factory = function(e) {
+        return function() {
+          var n = Array.prototype.slice.call(arguments);
+          return n.unshift(e), t.push(n), t;
+        };
+      }, t.methods.forEach(function(e) {
+        t[e] = t.factory(e);
+      }), t.load = function(t) {
+        var e = 3e5, n = Math.ceil(new Date() / e) * e, o = document.createElement("script");
+        o.type = "text/javascript", o.async = !0, o.crossorigin = "anonymous", o.src = "https://js.driftt.com/include/" + n + "/" + t + ".js";
+        var i = document.getElementsByTagName("script")[0];
+        i.parentNode.insertBefore(o, i);
+      };
+    }
+  }();
+  drift.SNIPPET_VERSION = '0.3.1';
+  drift.load('8vpmc63p794p');
+  </script>
+  <!-- End of Async Drift Code -->
+</body>
+</html>
